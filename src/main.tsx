@@ -162,6 +162,15 @@ function LoginScreen({ theme, onThemeChange, onLogin }: { theme: 'dark' | 'light
   </main>
 }
 
+function NarrowNotice({ theme, onContinue }: { theme: 'dark' | 'light'; onContinue: () => void }) {
+  return <main className={`login-shell theme-${theme}`}>
+    <section className="login-card narrow-notice" role="dialog" aria-labelledby="narrow-notice-title">
+      <div className="login-heading"><h1 id="narrow-notice-title">Лучше открыть на компьютере</h1><p>Чат пока рассчитан на широкий экран. На телефоне его придётся листать вбок.</p></div>
+      <button className="create-account" onClick={onContinue}>Всё равно продолжить</button>
+    </section>
+  </main>
+}
+
 const wait = (milliseconds: number) => new Promise<void>((resolve) => window.setTimeout(resolve, milliseconds))
 
 function App() {
@@ -245,9 +254,21 @@ function App() {
     window.setTimeout(() => setToast(''), 2200)
   }
 
+  const [isNarrow, setIsNarrow] = useState(() => window.innerWidth < 1024)
+  const [narrowAccepted, setNarrowAccepted] = useState(() => window.sessionStorage.getItem('domovoi-narrow-ok') === '1')
+  useEffect(() => {
+    const onResize = () => setIsNarrow(window.innerWidth < 1024)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   const currentAccount = accounts.find((account) => account.id === accountId) ?? (accountId ? { id: accountId, name: 'Новый игрок', subtitle: 'новый игровой аккаунт', initials: 'Н', color: 'green', avatar: undefined, lastSeen: 'сейчас' } : undefined)
   if (!currentAccount) {
     return <LoginScreen theme={theme} onThemeChange={() => setTheme(theme === 'dark' ? 'light' : 'dark')} onLogin={(id) => { setAccountId(id); window.localStorage.setItem(ACCOUNT_STORAGE_KEY, id) }} />
+  }
+
+  if (isNarrow && !narrowAccepted) {
+    return <NarrowNotice theme={theme} onContinue={() => { setNarrowAccepted(true); window.sessionStorage.setItem('domovoi-narrow-ok', '1') }} />
   }
 
   const sendMessage = async () => {
