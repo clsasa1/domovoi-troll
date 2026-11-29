@@ -152,7 +152,7 @@ function messageAvatar(message: Message): string | undefined {
 function LoginScreen({ theme, onThemeChange, onLogin }: { theme: 'dark' | 'light'; onThemeChange: () => void; onLogin: (accountId: string) => void }) {
   return <main className={`login-shell theme-${theme}`}>
     <section className="login-card">
-      <div className="login-brand"><div className="brand-mark"><img src="assets/branding/vk-game-logo-64.webp" width={30} height={30} alt="Логотип Домовой Тролль" /></div><strong>VK Мессенджер</strong></div>
+      <div className="login-brand"><div className="brand-mark"><img src="assets/branding/domovoi-mark.svg" width={30} height={30} alt="Логотип Домовой Тролль" /></div><strong>VK Мессенджер</strong></div>
       <div className="login-heading"><h1>Кто сегодня в чате?</h1><p>Выберите игровой аккаунт, чтобы войти в домовом чате</p></div>
       <div className="account-list">{accounts.map((account) => <button className="account-option" key={account.id} onClick={() => onLogin(account.id)}><Avatar initials={account.initials} color={account.color} large /><span><strong>{account.name}</strong><small>{account.subtitle}</small><em>Последний вход: {account.lastSeen}</em></span><span className="account-arrow">›</span></button>)}</div>
       <button className="create-account" onClick={() => onLogin(`account-${Date.now()}`)}><span>＋</span> Создать новый аккаунт</button>
@@ -320,7 +320,7 @@ function App() {
         <header className="sidebar-header">
           <div className="brand">
             <button className={`menu-button ${openMenu === 'main' ? 'selected' : ''}`} aria-label="Открыть меню" aria-expanded={openMenu === 'main'} onClick={() => setOpenMenu(openMenu === 'main' ? null : 'main')}><span /><span /><span /></button>
-            <div className="brand-mark"><img src="assets/branding/vk-game-logo-64.webp" width={30} height={30} alt="Логотип Домовой Тролль" /></div>
+            <div className="brand-mark"><img src="assets/branding/domovoi-mark.svg" width={30} height={30} alt="Логотип Домовой Тролль" /></div>
             <span>VK Мессенджер</span>
             {openMenu === 'main' && <div className="context-menu main-menu">
               <div className="main-menu-account"><Avatar initials={currentAccount.initials} color={currentAccount.color} image={currentAccount.avatar} /><span><strong>{currentAccount.name}</strong><small>{currentAccount.subtitle}</small></span></div>
